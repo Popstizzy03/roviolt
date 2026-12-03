@@ -3,7 +3,7 @@ import { betterAuth } from 'better-auth/minimal';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { getDb } from '#lib/server/db/index.ts';
 
-export const createAuth = (platformEnv?: App.Platform['env']) => {
+export const createAuth = (platformEnv?: Cloudflare.Env) => {
 	const runtimeEnv = platformEnv ?? env;
 
 	return betterAuth({
@@ -16,7 +16,7 @@ export const createAuth = (platformEnv?: App.Platform['env']) => {
 				clientSecret: runtimeEnv.GITHUB_CLIENT_SECRET
 			}
 		},
-		database: drizzleAdapter(getDb(runtimeEnv.DB), { provider: 'sqlite' })
+		database: drizzleAdapter(getDb(runtimeEnv.headrovioltdb), { provider: 'sqlite' })
 	});
 };
 
