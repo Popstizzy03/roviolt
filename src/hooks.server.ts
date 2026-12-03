@@ -1,0 +1,35 @@
+import { building } from '$app/env';
+import { env } from 'cloudflare:workers';
+import { createAuth } from '#lib/server/auth.ts';
+import { svelteKitHandler } from 'better-auth/svelte-kit';
+import { type Handle } from '@sveltejs/kit/hooks';
+import { getTextDirection } from '#lib/paraglide/runtime.js';
+import { paraglideMiddleware } from '#lib/paraglide/server.js';
+
+export const handle: Handle = async ({ event, resolve }) => {
+	const auth = createAuth(env);
+	event.locals.auth = auth;
+
+	const session = await auth.api.getSession({ headers: event.request.headers });
+
+	if (session) {
+		event.locals.session = session.session;
+		event.locals.user = session.user;
+	}
+
+	return svelteKitHandler({
+		event,
+		resolve: (event) =>
+			paraglideMiddleware(event.request, ({ request, locale }) => {
+				event.request = request;
+				return resolve(event, {
+					transformPageChunk: ({ html }) =>
+						html
+							.replace('%paraglide.lang%', locale)
+							.replace('%paraglide.dir%', getTextDirection(locale))
+				});
+			}),
+		auth,
+		building
+	});
+};
