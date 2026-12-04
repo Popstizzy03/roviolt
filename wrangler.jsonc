@@ -11,8 +11,8 @@
 	"workers_dev": true,
 	"preview_urls": true,
 	"vars": {
-		"ORIGIN": "https://roviolt.com",
-		"GITHUB_CLIENT_ID": "Iv1.1234567890abcdef"
+		"ORIGIN": "https://www.roviolt.com",
+		"GITHUB_CLIENT_ID": "Ov23lifjO0W65Dwtl4fX"
 	},
 	"d1_databases": [
 		{
